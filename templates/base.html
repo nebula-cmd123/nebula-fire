@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}NEBULA Official{% endblock %}</title>
+
+    <!-- WEBSITE ICON / FAVICON -->
+    <link rel="icon"
+          type="image/x-icon"
+          href="{{ url_for('static', filename='favicon.ico') }}">
+
+    <link rel="icon"
+          type="image/png"
+          sizes="512x512"
+          href="{{ url_for('static', filename='images/nebula-icon.png') }}">
+
+    <link rel="apple-touch-icon"
+          href="{{ url_for('static', filename='images/nebula-icon.png') }}">
+
+    <meta name="theme-color" content="#0b0911">
+
+    <meta name="description"
+          content="NEBULA Official - Your Personal Music Universe. Discover, listen, and create music.">
+
+    <meta property="og:title" content="NEBULA Official">
+
+    <meta property="og:description"
+          content="Discover Your Sound. Your Personal Music Universe.">
+
+    <meta property="og:image"
+          content="{{ url_for('static', filename='images/nebula-icon.png', _external=True) }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="/" class="brand">✦ NEBULA</a>
+
+        <p class="nav-label">MENU</p>
+
+        <nav>
+            <a href="/" class="nav-link">⌂ Home</a>
+            <a href="/#explore" class="nav-link">⌕ Explore</a>
+            <a href="/#library" class="nav-link">♫ Library</a>
+        </nav>
+
+        <p class="nav-label">CREATE</p>
+
+        <nav>
+            <a href="/studio" class="nav-link">
+                ✧ AI Song Creator
+            </a>
+
+            <a href="/album" class="nav-link">
+                ▣ Album Creator
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>YOUR MUSIC</span>
+            <strong>YOUR UNIVERSE.</strong>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+</div>
+
+
+<!-- MINI PLAYER -->
+<footer class="mini-player">
+
+    <div class="player-track">
+
+        <div class="player-cover">
+            ♫
+        </div>
+
+        <div class="player-information">
+
+            <strong id="playerTitle">
+                NEBULA PLAYER
+            </strong>
+
+            <p id="playerArtist">
+                Your Music, Your Universe
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="player-controls">
+
+        <button
+            type="button"
+            onclick="previousNebulaTrack()"
+            title="Previous"
+        >
+            ⏮
+        </button>
+
+        <button
+            type="button"
+            onclick="toggleNebulaPlayback()"
+            id="playPauseButton"
+            title="Play/Pause"
+        >
+            ▶
+        </button>
+
+        <button
+            type="button"
+            onclick="nextNebulaTrack()"
+            title="Next"
+        >
+            ⏭
+        </button>
+
+    </div>
+
+    <audio
+        id="nebulaAudio"
+        preload="metadata"
+    ></audio>
+
+</footer>
+
+
+<!-- BASE STYLES -->
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0911;
+    color: #f5f0ff;
+    font-family: Arial, sans-serif;
+}
+
+.app-layout {
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 245px;
+    padding: 30px 20px;
+    background: #100d18;
+    border-right: 1px solid #292035;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand {
+    color: #c18aff;
+    font-size: 25px;
+    font-weight: 900;
+    text-decoration: none;
+    margin-bottom: 45px;
+}
+
+.nav-label {
+    color: #766b83;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 22px 0 12px;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 8px;
+}
+
+.nav-link {
+    padding: 13px;
+    color: #b8adca;
+    text-decoration: none;
+    border-radius: 9px;
+    transition: .2s;
+    font-size: 14px;
+}
+
+.nav-link:hover {
+    color: white;
+    background: #261936;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: grid;
+    gap: 8px;
+    color: #806d99;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.sidebar-footer strong {
+    color: #bd82ff;
+}
+
+.main-content {
+    margin-left: 245px;
+    min-height: 100vh;
+    padding-bottom: 110px;
+}
+
+/* MINI PLAYER */
+
+.mini-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 82px;
+    padding: 12px 25px;
+    background: #15111e;
+    border-top: 1px solid #39284b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.player-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.player-cover {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #873dc1, #28163e);
+    border-radius: 7px;
+    font-size: 18px;
+    overflow: hidden;
+}
+
+.player-information {
+    min-width: 0;
+}
+
+.player-track strong {
+    font-size: 13px;
+}
+
+.player-track p {
+    color: #998ba9;
+    font-size: 11px;
+    margin: 5px 0 0;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.player-controls button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.player-controls button:hover {
+    color: #c18aff;
+}
+
+#nebulaAudio {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .nav-label,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .nav-link {
+        font-size: 0;
+        text-align: center;
+        padding: 15px 3px;
+    }
+
+    .main-content {
+        margin-left: 75px;
+    }
+
+    .mini-player {
+        padding: 10px;
+    }
+}
+
+</style>
+
+
+<!-- PLAYER JAVASCRIPT -->
+<script>
+
+const nebulaAudio = document.getElementById("nebulaAudio");
+
+const playerTitle = document.getElementById("playerTitle");
+
+const playerArtist = document.getElementById("playerArtist");
+
+const playPauseButton = document.getElementById("playPauseButton");
+
+let nebulaQueue = [];
+
+let nebulaCurrentIndex = -1;
+
+
+window.playNebulaTrack = function(track) {
+
+    if (!track || !track.audio_url) {
+        console.error("NEBULA: Audio URL unavailable.");
+        return;
+    }
+
+    nebulaQueue = [track];
+
+    nebulaCurrentIndex = 0;
+
+    nebulaAudio.pause();
+
+    nebulaAudio.src = track.audio_url;
+
+    playerTitle.textContent =
+        track.title || "Unknown Track";
+
+    playerArtist.textContent =
+        track.artist || "Unknown Artist";
+
+    nebulaAudio.load();
+
+    nebulaAudio.play()
+        .then(() => {
+            playPauseButton.textContent = "⏸";
+        })
+        .catch(error => {
+
+            console.error("NEBULA playback error:", error);
+
+            playerArtist.textContent = "Playback failed";
+
+        });
+
+};
+
+
+function toggleNebulaPlayback() {
+
+    if (!nebulaAudio.src) return;
+
+    if (nebulaAudio.paused) {
+
+        nebulaAudio.play()
+            .then(() => {
+                playPauseButton.textContent = "⏸";
+            })
+            .catch(console.error);
+
+    } else {
+
+        nebulaAudio.pause();
+
+    }
+
+}
+
+
+function nextNebulaTrack() {
+
+    if (nebulaCurrentIndex + 1 < nebulaQueue.length) {
+
+        nebulaCurrentIndex++;
+
+        window.playNebulaTrack(
+            nebulaQueue[nebulaCurrentIndex]
+        );
+
+    }
+
+}
+
+
+function previousNebulaTrack() {
+
+    if (nebulaAudio.src) {
+
+        nebulaAudio.currentTime = 0;
+
+    }
+
+}
+
+
+nebulaAudio.addEventListener("play", () => {
+
+    playPauseButton.textContent = "⏸";
+
+});
+
+
+nebulaAudio.addEventListener("pause", () => {
+
+    playPauseButton.textContent = "▶";
+
+});
+
+
+nebulaAudio.addEventListener("ended", () => {
+
+    playPauseButton.textContent = "▶";
+
+});
+
+</script>
+
+
+<!-- PAGE-SPECIFIC BLOCKS -->
+
+{% block player_scripts %}{% endblock %}
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

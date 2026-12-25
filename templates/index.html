@@ -1,0 +1,197 @@
+﻿
+{% extends "base.html" %}
+
+{% block title %}NEBULA — Discover Your Sound{% endblock %}
+
+{% block content %}
+<div class="nebula-home">
+
+    <section class="hero">
+        <p class="eyebrow">YOUR PERSONAL MUSIC UNIVERSE</p>
+        <h1>Discover Your <span>Sound.</span></h1>
+        <p>Explore music, discover artists, and find your next favorite sound.</p>
+    </section>
+
+    <section class="search-section" id="explore">
+        <h2>Explore Music</h2>
+
+        <form id="searchForm" class="search-form">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search songs or artists..."
+                required
+            >
+            <button type="submit" id="searchButton">Search</button>
+        </form>
+        <p class="search-hint">Music catalog powered by Jamendo.</p>
+    </section>
+
+    <section class="results-section">
+        <div class="section-heading">
+            <h2 id="resultHeading">Discover Music</h2>
+            <span id="resultCount"></span>
+        </div>
+
+        <div id="musicResults" class="music-grid">
+            <div class="empty-state">
+                <h3>Your music journey starts here.</h3>
+                <p>Search for a song or artist to discover music.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="create-section">
+        <a href="/studio" class="create-card">
+            <h2>✧ AI Song Creator</h2>
+            <p>Create your own musical ideas.</p>
+            <span>Open AI Studio →</span>
+        </a>
+
+        <a href="/album" class="create-card">
+            <h2>▣ Album Creator</h2>
+            <p>Build your own music collection.</p>
+            <span>Open Album Creator →</span>
+        </a>
+    </section>
+
+    <section class="about-section" id="library">
+        <h2>Your Music. Your Universe.</h2>
+        <p>Welcome to NEBULA, your personal music universe.</p>
+    </section>
+
+</div>
+
+<style>
+.nebula-home {
+    padding: 35px;
+    color: #f5f0ff;
+}
+
+.hero {
+    padding: 55px 40px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #29163e, #100c19);
+    border: 1px solid #49345e;
+}
+
+.eyebrow {
+    color: #bb79ff;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: #bb79ff;
+}
+
+.hero p,
+.about-section p,
+.create-card p {
+    color: #aaa0bb;
+    line-height: 1.8;
+}
+
+.search-section,
+.results-section,
+.create-section,
+.about-section {
+    margin-top: 40px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    max-width: 750px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #49345e;
+    border-radius: 10px;
+    background: #171321;
+    color: white;
+}
+
+.search-form button,
+.create-card span {
+    padding: 14px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #914bd5;
+    color: white;
+}
+
+.search-form button {
+    cursor: pointer;
+}
+
+.search-hint {
+    color: #81778e;
+    font-size: 12px;
+}
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.create-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.create-card,
+.about-section {
+    display: block;
+    padding: 28px;
+    border: 1px solid #49345e;
+    border-radius: 17px;
+    background: #171321;
+    text-decoration: none;
+    color: white;
+}
+
+.create-card span {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    border: 1px dashed #49345e;
+    border-radius: 15px;
+    color: #aaa0bb;
+}
+
+@media(max-width: 650px) {
+    .nebula-home {
+        padding: 18px;
+    }
+
+    .create-section {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

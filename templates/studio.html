@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Song Creator — NEBULA{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <p class="eyebrow">NEBULA CREATIVE LAB</p>
+        <h1>AI Song Creator</h1>
+        <p>Turn your imagination into music.</p>
+    </div>
+    <span class="status-indicator">✧ AI STUDIO</span>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-tag">CREATE YOUR OWN SOUND</span>
+        <h1>Your music.<br>Your universe.</h1>
+        <p>Buat lagu original berdasarkan ide dan kreativitasmu.</p>
+    </div>
+    <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="nebula-symbol">♫</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">MUSIC GENERATION</p>
+            <h2>Create a Song</h2>
+        </div>
+    </div>
+
+    <div class="form-panel">
+
+        <div class="form-group">
+            <label for="songTitle">Song Title</label>
+            <input
+                id="songTitle"
+                type="text"
+                placeholder="Contoh: Beyond the Stars"
+                maxlength="100"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="songPrompt">Describe Your Song</label>
+            <textarea
+                id="songPrompt"
+                rows="5"
+                maxlength="2000"
+                placeholder="Ceritakan musik yang ingin kamu buat..."
+            ></textarea>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="songGenre">Genre</label>
+                <select id="songGenre">
+                    <option value="Pop">Pop</option>
+                    <option value="R&B">R&B</option>
+                    <option value="Rock">Rock</option>
+                    <option value="Jazz">Jazz</option>
+                    <option value="Electronic">Electronic</option>
+                    <option value="Hip Hop">Hip Hop</option>
+                    <option value="Classical">Classical</option>
+                    <option value="Lo-fi">Lo-fi</option>
+                    <option value="Indie">Indie</option>
+                    <option value="Cinematic">Cinematic</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="songMood">Mood</label>
+                <select id="songMood">
+                    <option value="Happy">Happy</option>
+                    <option value="Sad">Sad</option>
+                    <option value="Romantic">Romantic</option>
+                    <option value="Energetic">Energetic</option>
+                    <option value="Dreamy">Dreamy</option>
+                    <option value="Dark">Dark</option>
+                    <option value="Peaceful">Peaceful</option>
+                    <option value="Epic">Epic</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="songVoice">Vocal Style</label>
+                <select id="songVoice">
+                    <option value="Instrumental">Instrumental</option>
+                    <option value="Female vocal">Female Vocal</option>
+                    <option value="Male vocal">Male Vocal</option>
+                    <option value="Duet">Duet</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="songDuration">Duration</label>
+                <select id="songDuration">
+                    <option value="Short">Short</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Long">Long</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="songLyrics">Lyrics (Optional)</label>
+            <textarea
+                id="songLyrics"
+                rows="5"
+                maxlength="5000"
+                placeholder="Masukkan lirik buatanmu sendiri..."
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="songCover">Cover Artwork Prompt</label>
+            <input
+                id="songCover"
+                type="text"
+                maxlength="500"
+                placeholder="Contoh: Purple galaxy, glowing stars..."
+            >
+        </div>
+
+        <button class="primary-btn" id="generateSongBtn">
+            ✧ Generate My Song
+        </button>
+
+        <p id="generationStatus" class="muted">
+            Siapkan ide musikmu.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">YOUR CREATIONS</p>
+            <h2>My AI Songs</h2>
+        </div>
+    </div>
+
+    <div id="generatedSongs" class="card-grid">
+        <div class="empty-state">
+            <div class="empty-icon">♫</div>
+            <h3>No songs yet</h3>
+            <p>Lagu hasil generasimu akan muncul di sini.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/studio.js') }}"></script>
+{% endblock %}

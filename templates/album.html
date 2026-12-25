@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}NEBULA — Album Creator{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">YOUR MUSIC UNIVERSE</p>
+        <h1>Album Creator</h1>
+        <p>Buat dan kelola album musikmu sendiri.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">CREATE YOUR OWN COLLECTION</p>
+            <h2>Create New Album</h2>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <label for="albumName">Album Name</label>
+        <input id="albumName" type="text"
+               placeholder="Nama album..." maxlength="100">
+
+        <label for="albumArtist">Artist</label>
+        <input id="albumArtist" type="text"
+               placeholder="Nama artis..." maxlength="100">
+
+        <label for="albumDescription">Description</label>
+        <textarea id="albumDescription"
+                  placeholder="Ceritakan album ini..."></textarea>
+
+        <label for="albumCover">Cover Image URL</label>
+        <input id="albumCover" type="url"
+               placeholder="https://...">
+
+        <div id="coverPreview"></div>
+
+        <button id="createAlbumBtn" class="primary-btn"
+                type="button">
+            Create Album
+        </button>
+
+        <p id="albumStatus" class="muted" aria-live="polite"></p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>My Albums</h2>
+        </div>
+    </div>
+
+    <div id="albumCollection" class="card-grid">
+        <p>Memuat album...</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/album.js') }}"></script>
+{% endblock %}
